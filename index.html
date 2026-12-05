@@ -1792,7 +1792,7 @@ input:focus, select:focus, textarea:focus {
         <div class="smi-icon">☁️</div>
         <div class="smi-text">
           <div class="smi-label">Cloud Sync</div>
-          <div class="smi-desc">Sync dashboard data to Google Sheets for multi-device access</div>
+          <div class="smi-desc">Shared server storage so all devices see the same data</div>
         </div>
         <span class="smi-arrow">›</span>
       </li>
@@ -1975,65 +1975,16 @@ input:focus, select:focus, textarea:focus {
 </div>
 <div class="std-popup-overlay" id="sp-cloudsync">
   <div class="std-popup" style="max-width:640px">
-    <div class="std-popup-header"><div class="std-popup-title">☁️ Cloud Sync (Google Sheets)</div><div style="display:flex;align-items:center;gap:8px"><button class="std-popup-back" onclick="closeSettingsPopup('cloudsync')">← Back</button></div></div>
+    <div class="std-popup-header"><div class="std-popup-title">☁️ Cloud Sync (Server)</div><div style="display:flex;align-items:center;gap:8px"><button class="std-popup-back" onclick="closeSettingsPopup('cloudsync')">← Back</button></div></div>
     <div class="std-popup-body">
-      <p style="font-size:12px;color:#3a7ca8;margin-bottom:6px">When set up, every device that opens this file reads and writes the same shared Google Sheet.</p>
+      <p style="font-size:12px;color:#3a7ca8;margin-bottom:6px">When set up, every device that opens this dashboard reads and writes the same data, stored on the Supabase server.</p>
       <div id="cloud-indicator" style="font-size:12.5px;font-weight:700;margin:8px 0">—</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="viewer-hide btn-secondary" style="padding:8px 16px" onclick="syncNow()">🔄 Sync Now</button>
-        <button class="btn-secondary" style="padding:8px 14px" onclick="openSyncScriptModal()" title="View / copy the Apps Script deployment code">📜 Script</button>
+        <button class="viewer-hide btn-secondary" style="padding:8px 16px" onclick="uploadLocalToServer()" title="Replace the server data with what this device currently has">⬆️ Upload this device's data to server</button>
       </div>
-      <div class="raw-toggle-wrap" style="margin-top:14px">
-        <button class="raw-toggle-btn" id="raw-toggle-cloudsetup" onclick="toggleRaw('cloudsetup')">⚙️ Setup steps (one-time, ~5 minutes) <span class="chev">▾</span></button>
-        <div class="table-wrap raw-box" id="raw-box-cloudsetup" style="overflow-x:auto;padding:14px;font-size:12.5px;line-height:1.7;color:#0f2236">
-          <ol style="margin:0;padding-left:18px">
-            <li>Go to <strong>sheets.google.com</strong> and create a new blank Google Sheet.</li>
-            <li>In the Sheet, open <strong>Extensions → Apps Script</strong>.</li>
-            <li>Delete placeholder code, then click the <strong>📜 Script</strong> button above, hit Copy, and paste it in.</li>
-            <li>Click <strong>Deploy → New deployment → Web app</strong>.</li>
-            <li>Set <strong>Execute as: Me</strong>, <strong>Who has access: Anyone</strong>. Deploy and authorize.</li>
-            <li>Copy the Web app URL and paste it into <code>const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbzW7uj-tVWkRCiWS2WbJl67klgLB4UFl3tYo1_Hur5tO5aqr6-vBTOmNxPs8Pn4ZUsBEA/exec';</code> in the dashboard code.</li>
-            <li>Re-share the updated file with your team.</li>
-          </ol>
-        </div>
-      </div>
+      <p style="font-size:11.5px;color:#888;margin-top:14px">Data is stored in a Supabase database. If the indicator above shows an error, check your internet connection or ask the Admin to check the Supabase function <code>dashboard-sync</code>.</p>
     </div>
-  </div>
-</div>
-
-<!-- CLOUD SYNC SCRIPT MODAL -->
-<div class="modal-overlay" id="syncscript-modal">
-  <div class="modal" style="max-width:680px;max-height:88vh;overflow-y:auto">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-      <h3 style="margin:0;font-size:16px">📜 Google Apps Script — Cloud Sync Backend</h3>
-      <button class="std-popup-close" title="Back" onclick="closeSyncScriptModal()">← Back</button>
-    </div>
-    <p style="font-size:12px;color:#3a7ca8;margin-bottom:10px">Paste this into <strong>Extensions → Apps Script</strong> on your blank Google Sheet, then <strong>Deploy → New deployment → Web app</strong> (Execute as: Me, Who has access: Anyone). Copy the deployment URL into <code>SHEET_API_URL</code> in this dashboard's code.</p>
-    <div style="position:relative">
-      <button class="btn-secondary" style="position:absolute;top:8px;right:8px;font-size:11px;padding:5px 10px;z-index:2" onclick="copySyncScript()">📋 Copy</button>
-      <pre id="sync-script-code" style="background:#0f2236;color:#cfe9ff;font-size:11.5px;line-height:1.6;border-radius:10px;padding:16px;padding-top:42px;overflow-x:auto;white-space:pre;margin:0">function doGet(e) {
-  var sheet = getSyncSheet_();
-  var json = sheet.getRange('A1').getValue();
-  if (!json) json = '{}';
-  return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
-}
-
-function doPost(e) {
-  var sheet = getSyncSheet_();
-  var body = JSON.parse(e.postData.contents);
-  body.savedAt = new Date().toISOString();
-  sheet.getRange('A1').setValue(JSON.stringify(body));
-  return ContentService.createTextOutput(JSON.stringify({savedAt: body.savedAt})).setMimeType(ContentService.MimeType.JSON);
-}
-
-function getSyncSheet_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = ss.getSheetByName('Data');
-  if (!sheet) sheet = ss.insertSheet('Data');
-  return sheet;
-}</pre>
-    </div>
-    <div class="msg" id="syncscript-msg" style="margin-top:8px"></div>
   </div>
 </div>
 
@@ -2640,7 +2591,7 @@ let QUALITY_PARAMS = [
 ];
 let GLOBAL_SEARCH = '';
 let LOGO_SRC = '';
-let DELETE_PASSWORD = (function(){ try{ return localStorage.getItem('kh_delete_password') || '4647'; }catch(e){ return '4647'; } })();
+let DELETE_PASSWORD = (function(){ try{ return localStorage.getItem('kh_delete_password') || '4746'; }catch(e){ return '4746'; } })();
 let IS_ADMIN = false;
 let IS_VIEWER = false; // read-only full-data viewer
 let CURRENT_AGENT = null; // name of logged-in agent, null = admin/viewer
@@ -2650,8 +2601,8 @@ const USERS_STORAGE_KEY = 'kohinoor_agent_users_v2';
 let AGENT_USERS = {};
 
 // ── DEFAULT BUILT-IN ACCOUNTS (always available, cannot be deleted) ──
-const DEFAULT_ADMIN = { username:'shiva.gainwar', pin:'4647', role:'admin' };
-const DEFAULT_VIEWER = { username:'marketing.tl', pin:'1212', role:'viewer', agentName:'Marketing TL' };
+const DEFAULT_ADMIN = { username:'shiva.gainwar', pin:'4746', role:'admin' };
+const DEFAULT_VIEWER = { username:'marketing.tl', pin:'1010', role:'viewer', agentName:'Marketing TL' };
 
 // ── BUILT-IN AGENT ACCOUNTS (work on EVERY device — no localStorage needed) ──
 // Add agent logins here so they work across all computers automatically.
@@ -2715,9 +2666,9 @@ const KOHINOOR_WEBSITE_PROJECTS = [
 const STORAGE_KEY = 'kohinoor_presales_dashboard_v12_state';
 const PD_STORAGE_KEY = 'kohinoor_presales_project_inv_v12'; // separate key — always saved
 // ── CLOUD SYNC CONFIG ──
-// Paste your deployed Google Apps Script Web App URL between the quotes below.
+// Shared-data server endpoint (Supabase Edge Function "dashboard-sync").
 // See Settings → Cloud Sync in the dashboard for full setup steps.
-const SHEET_API_URL = '';
+const SYNC_API_URL = 'https://oolitnypxbyzlvjoohwm.supabase.co/functions/v1/dashboard-sync?key=QWERT123ASDF456ZXCV1';
 let CLOUD_LAST_SYNCED_AT = null;
 let CLOUD_SYNCING = false;
 
@@ -2795,7 +2746,7 @@ function applyStateSnapshot(snap){
 
 // persistState: called after every add/edit/delete throughout the dashboard.
 // Saves locally first (instant, always works), then pushes to the shared
-// Google Sheet in the background if cloud sync is configured.
+// server in the background if cloud sync is configured.
 function persistState(){
   try{
     const snapshot = buildStateSnapshot();
@@ -2921,15 +2872,16 @@ function seedWebsiteProjects(){
 }
 
 async function fetchCloudState(){
-  if(!SHEET_API_URL) return null;
-  const res = await fetch(SHEET_API_URL, {method:'GET'});
+  if(!SYNC_API_URL) return null;
+  const res = await fetch(SYNC_API_URL, {method:'GET'});
+  if(!res.ok) throw new Error('Server returned HTTP '+res.status);
   const text = await res.text();
   if(!text || text==='{}') return null;
   return JSON.parse(text);
 }
 
 async function pushToCloud(snapshot){
-  if(!SHEET_API_URL){ updateCloudIndicator('not-configured'); return; }
+  if(!SYNC_API_URL){ updateCloudIndicator('not-configured'); return; }
   CLOUD_SYNCING = true;
   updateCloudIndicator('syncing');
   try{
@@ -2949,11 +2901,12 @@ async function pushToCloud(snapshot){
         return;
       }
     }
-    const res = await fetch(SHEET_API_URL, {
+    const res = await fetch(SYNC_API_URL, {
       method:'POST',
       headers:{'Content-Type':'text/plain;charset=utf-8'},
       body: JSON.stringify(snapshot)
     });
+    if(!res.ok) throw new Error('Server returned HTTP '+res.status);
     const out = await res.json();
     CLOUD_LAST_SYNCED_AT = out.savedAt || snapshot.savedAt;
     updateCloudIndicator('synced', CLOUD_LAST_SYNCED_AT);
@@ -2964,10 +2917,21 @@ async function pushToCloud(snapshot){
   CLOUD_SYNCING=false;
 }
 
+async function uploadLocalToServer(){
+  if(IS_VIEWER){ alert('Read-only access. Contact Admin.'); return; }
+  if(!SYNC_API_URL){ alert('Cloud sync is not set up.'); return; }
+  if(!confirm('This replaces the shared server data with the data currently on THIS device. Use it once to move your existing data to the server. Continue?')) return;
+  try{
+    const snap = buildStateSnapshot();
+    CLOUD_LAST_SYNCED_AT = null; // deliberate overwrite
+    await pushToCloud(snap);
+  }catch(e){ console.error(e); updateCloudIndicator('error'); }
+}
+
 async function syncNow(opts){
   opts = opts || {};
   const silent = !!opts.silent;
-  if(!SHEET_API_URL){ if(!silent) alert("Cloud sync isn't set up yet. See Settings → Cloud Sync for setup steps."); return; }
+  if(!SYNC_API_URL){ if(!silent) alert("Cloud sync isn't set up yet. See Settings → Cloud Sync for setup steps."); return; }
   if(CLOUD_SYNCING) return;
   CLOUD_SYNCING = true;
   if(!silent) updateCloudIndicator('syncing');
@@ -2990,7 +2954,7 @@ async function syncNow(opts){
         updateCloudIndicator('synced', current.savedAt);
       }
     } else if(!silent){
-      updateCloudIndicator('error');
+      updateCloudIndicator(current===null ? 'empty' : 'error');
     }
   }catch(e){
     console.error('Manual sync failed', e);
@@ -3030,27 +2994,6 @@ async function runApiRequest(){
   }
 }
 
-function openSyncScriptModal(){
-  const m=document.getElementById('syncscript-modal');
-  if(m) m.classList.add('open');
-}
-function closeSyncScriptModal(){
-  const m=document.getElementById('syncscript-modal');
-  if(m) m.classList.remove('open');
-}
-function copySyncScript(){
-  const code=document.getElementById('sync-script-code').textContent;
-  const msg=document.getElementById('syncscript-msg');
-  const done=()=>{ if(msg){ msg.className='msg ok'; msg.textContent='✅ Copied! Paste it into the Apps Script editor.'; setTimeout(()=>{msg.textContent='';},2500); } };
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(code).then(done).catch(()=>{
-      const ta=document.createElement('textarea'); ta.value=code; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();
-    });
-  } else {
-    const ta=document.createElement('textarea'); ta.value=code; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();
-  }
-}
-
 function updateSaveIndicator(ok, savedAt){
   const el = document.getElementById('save-indicator');
   if(!el) return;
@@ -3068,20 +3011,20 @@ function updateCloudIndicator(status, ts){
   const el = document.getElementById('cloud-indicator');
   const topbarEl = document.getElementById('cloud-indicator-topbar');
   let text='', color='', topbarText='';
-  if(status==='not-configured'){ text='⚪ Cloud sync not set up yet — see steps below. Data is only saved on this device.'; color='#6a8cae'; topbarText='⚪'; }
-  else if(status==='syncing'){ text='🔄 Syncing with Google Sheets…'; color='#19638f'; topbarText='🔄'; }
-  else if(status==='empty'){ text='☁️ Connected to Google Sheets — no shared data yet. Add or edit something to start syncing.'; color='#19638f'; topbarText='☁️'; }
+  if(status==='not-configured'){ text='⚪ Cloud sync not set up yet. Data is only saved on this device.'; color='#6a8cae'; topbarText='⚪'; }
+  else if(status==='syncing'){ text='🔄 Syncing with server…'; color='#19638f'; topbarText='🔄'; }
+  else if(status==='empty'){ text='☁️ Connected to server — no shared data yet. Add or edit something to start syncing.'; color='#19638f'; topbarText='☁️'; }
   else if(status==='synced'){
     const t=ts?new Date(ts):new Date();
     const hh=String(t.getHours()).padStart(2,'0'), mm=String(t.getMinutes()).padStart(2,'0');
-    text=`☁️ Synced with shared Google Sheet · ${hh}:${mm}`; color='#106036'; topbarText='☁️';
+    text=`☁️ Synced with server · ${hh}:${mm}`; color='#106036'; topbarText='☁️';
   }
-  else if(status==='error'){ text='⚠️ Could not reach Google Sheets — using last saved data on this device.'; color='#901414'; topbarText='⚠️'; }
+  else if(status==='error'){ text='⚠️ Could not reach the server — using last saved data on this device.'; color='#901414'; topbarText='⚠️'; }
   if(el){ el.textContent=text; el.style.color=color; }
   if(topbarEl){ topbarEl.textContent=topbarText; topbarEl.title=text; }
 }
 function clearPersistedState(){
-  if(!confirm('This will erase all saved data on this device and reload the dashboard with the original sample data. This does NOT affect the shared Google Sheet. Continue?')) return;
+  if(!confirm('This will erase all saved data on this device and reload the dashboard with the original sample data. This does NOT affect the shared server data. Continue?')) return;
   localStorage.removeItem(STORAGE_KEY);
   location.reload();
 }
@@ -8716,11 +8659,11 @@ try{
   let restored = false;
   let cloudOk = false;
   let cloudReached = false;
-  if(SHEET_API_URL){
+  if(SYNC_API_URL){
     try{
       const cloud = await fetchCloudState();
       cloudReached = true;
-      if(cloud){
+      if(cloud && Array.isArray(cloud.data)){
         applyStateSnapshot(cloud);
         CLOUD_LAST_SYNCED_AT = cloud.savedAt;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(cloud));
@@ -8756,11 +8699,11 @@ try{
     const ind=document.getElementById('save-indicator');
     if(ind){ ind.textContent='No saved data yet on this device — using sample data'; ind.style.color='#19638f'; }
   }
-  updateCloudIndicator(cloudOk ? 'synced' : (cloudReached ? 'empty' : (SHEET_API_URL ? 'error' : 'not-configured')), CLOUD_LAST_SYNCED_AT);
+  updateCloudIndicator(cloudOk ? 'synced' : (cloudReached ? 'empty' : (SYNC_API_URL ? 'error' : 'not-configured')), CLOUD_LAST_SYNCED_AT);
   // Auto cloud sync — checks every 15s, but only rebuilds the dashboard when the
   // cloud copy has actually changed (see syncNow), so it never interrupts active use.
   setInterval(()=>{
-    if(SHEET_API_URL && !CLOUD_SYNCING) syncNow({silent:true});
+    if(SYNC_API_URL && !CLOUD_SYNCING) syncNow({silent:true});
   }, 15000);
   // After initial render, patch render to keep badge fresh
   const _baseRender=render;
