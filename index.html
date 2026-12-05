@@ -618,6 +618,17 @@ input:focus, select:focus, textarea:focus {
 #call-audit-popup-header{display:flex;align-items:center;justify-content:space-between;padding:16px 22px 14px;border-bottom:1.5px solid rgba(232,90,115,0.15);background:linear-gradient(135deg,#fff,#fdfafa);flex-shrink:0}
 #call-audit-popup-body{overflow-y:auto;padding:20px 22px 24px;flex:1}
 
+
+/* User Management uses the dashboard's consistent rose/neutral palette; remove green-only accents. */
+#sp-usermgmt .master-seq-num,
+#sp-usermgmt button[style*="#157a45"],#sp-usermgmt button[style*="#1fae66"],
+#sp-usermgmt div[style*="linear-gradient(135deg,#157a45,#1fae66)"]{
+  background:linear-gradient(135deg,#ee5878,#f5798f)!important;
+}
+#sp-usermgmt [style*="#157a45"],#sp-usermgmt [style*="#1fae66"],#sp-usermgmt [style*="#2e7d32"]{color:#ee5878!important;}
+#sp-usermgmt [style*="#e8f5e9"]{background:#fff0f3!important;border-color:rgba(232,90,115,.25)!important;}
+#sp-usermgmt input,#sp-usermgmt select{border-color:rgba(232,90,115,.35)!important;}
+
 </style>
 </head>
 <body>
@@ -860,7 +871,7 @@ input:focus, select:focus, textarea:focus {
     <div class="msel" id="f-year">
       <button type="button" class="msel-btn" onclick="mselToggle('f-year')"><span class="msel-label">All years</span><span class="msel-arrow">▾</span></button>
       <div class="msel-panel">
-        <div class="msel-actions"><button type="button" onclick="mselClear('f-year')">✕ Clear (All)</button></div>
+        <div class="msel-actions"><button type="button" onclick="mselSelectAll('f-year')">✓ Select All</button><button type="button" onclick="mselClear('f-year')">✕ Clear (All)</button></div>
         <div class="msel-options" id="f-year-options"></div>
       </div>
     </div>
@@ -870,7 +881,7 @@ input:focus, select:focus, textarea:focus {
     <div class="msel" id="f-month">
       <button type="button" class="msel-btn" onclick="mselToggle('f-month')"><span class="msel-label">All months</span><span class="msel-arrow">▾</span></button>
       <div class="msel-panel">
-        <div class="msel-actions"><button type="button" onclick="mselClear('f-month')">✕ Clear (All)</button></div>
+        <div class="msel-actions"><button type="button" onclick="mselSelectAll('f-month')">✓ Select All</button><button type="button" onclick="mselClear('f-month')">✕ Clear (All)</button></div>
         <div class="msel-options" id="f-month-options"></div>
       </div>
     </div>
@@ -880,7 +891,7 @@ input:focus, select:focus, textarea:focus {
     <div class="msel" id="f-week">
       <button type="button" class="msel-btn" onclick="mselToggle('f-week')"><span class="msel-label">All weeks</span><span class="msel-arrow">▾</span></button>
       <div class="msel-panel">
-        <div class="msel-actions"><button type="button" onclick="mselClear('f-week')">✕ Clear (All)</button></div>
+        <div class="msel-actions"><button type="button" onclick="mselSelectAll('f-week')">✓ Select All</button><button type="button" onclick="mselClear('f-week')">✕ Clear (All)</button></div>
         <div class="msel-options" id="f-week-options"></div>
       </div>
     </div>
@@ -890,7 +901,7 @@ input:focus, select:focus, textarea:focus {
     <div class="msel" id="f-ptype">
       <button type="button" class="msel-btn" onclick="mselToggle('f-ptype')"><span class="msel-label">All</span><span class="msel-arrow">▾</span></button>
       <div class="msel-panel">
-        <div class="msel-actions"><button type="button" onclick="mselClear('f-ptype')">✕ Clear (All)</button></div>
+        <div class="msel-actions"><button type="button" onclick="mselSelectAll('f-ptype')">✓ Select All</button><button type="button" onclick="mselClear('f-ptype')">✕ Clear (All)</button></div>
         <div class="msel-options" id="f-ptype-options"></div>
       </div>
     </div>
@@ -901,7 +912,7 @@ input:focus, select:focus, textarea:focus {
       <button type="button" class="msel-btn" onclick="mselToggle('f-agent')"><span class="msel-label">All agents</span><span class="msel-arrow">▾</span></button>
       <div class="msel-panel">
         <input type="text" class="msel-search" placeholder="Search agents..." oninput="mselSearch('f-agent',this.value)">
-        <div class="msel-actions"><button type="button" onclick="mselClear('f-agent')">✕ Clear (All)</button></div>
+        <div class="msel-actions"><button type="button" onclick="mselSelectAll('f-ptype-options')">✓ Select All</button><button type="button" onclick="mselClear('f-agent')">✕ Clear (All)</button></div>
         <div class="msel-options" id="f-agent-options"></div>
       </div>
     </div>
@@ -911,7 +922,7 @@ input:focus, select:focus, textarea:focus {
     <div class="msel" id="f-teamlead">
       <button type="button" class="msel-btn" onclick="mselToggle('f-teamlead')"><span class="msel-label">All team leaders</span><span class="msel-arrow">▾</span></button>
       <div class="msel-panel">
-        <div class="msel-actions"><button type="button" onclick="mselClear('f-teamlead')">✕ Clear (All)</button></div>
+        <div class="msel-actions"><button type="button" onclick="mselSelectAll('f-teamlead')">✓ Select All</button><button type="button" onclick="mselClear('f-teamlead')">✕ Clear (All)</button></div>
         <div class="msel-options" id="f-teamlead-options"></div>
       </div>
     </div>
@@ -922,7 +933,7 @@ input:focus, select:focus, textarea:focus {
       <button type="button" class="msel-btn" onclick="mselToggle('f-project')"><span class="msel-label">All projects</span><span class="msel-arrow">▾</span></button>
       <div class="msel-panel">
         <input type="text" class="msel-search" placeholder="Search projects..." oninput="mselSearch('f-project',this.value)">
-        <div class="msel-actions"><button type="button" onclick="mselClear('f-project')">✕ Clear (All)</button></div>
+        <div class="msel-actions"><button type="button" onclick="mselSelectAll('f-project')">✓ Select All</button><button type="button" onclick="mselClear('f-project')">✕ Clear (All)</button></div>
         <div class="msel-options" id="f-project-options"></div>
       </div>
     </div>
@@ -932,7 +943,7 @@ input:focus, select:focus, textarea:focus {
     <div class="msel" id="f-source">
       <button type="button" class="msel-btn" onclick="mselToggle('f-source')"><span class="msel-label">All sources</span><span class="msel-arrow">▾</span></button>
       <div class="msel-panel">
-        <div class="msel-actions"><button type="button" onclick="mselClear('f-source')">✕ Clear (All)</button></div>
+        <div class="msel-actions"><button type="button" onclick="mselSelectAll('f-source')">✓ Select All</button><button type="button" onclick="mselClear('f-source')">✕ Clear (All)</button></div>
         <div class="msel-options" id="f-source-options"></div>
       </div>
     </div>
@@ -942,7 +953,7 @@ input:focus, select:focus, textarea:focus {
     <div class="msel" id="f-subsource">
       <button type="button" class="msel-btn" onclick="mselToggle('f-subsource')"><span class="msel-label">All sub-sources</span><span class="msel-arrow">▾</span></button>
       <div class="msel-panel">
-        <div class="msel-actions"><button type="button" onclick="mselClear('f-subsource')">✕ Clear (All)</button></div>
+        <div class="msel-actions"><button type="button" onclick="mselSelectAll('f-subsource')">✓ Select All</button><button type="button" onclick="mselClear('f-subsource')">✕ Clear (All)</button></div>
         <div class="msel-options" id="f-subsource-options"></div>
       </div>
     </div>
@@ -952,7 +963,7 @@ input:focus, select:focus, textarea:focus {
     <div class="msel" id="f-dispute">
       <button type="button" class="msel-btn" onclick="mselToggle('f-dispute')"><span class="msel-label">All</span><span class="msel-arrow">▾</span></button>
       <div class="msel-panel">
-        <div class="msel-actions"><button type="button" onclick="mselClear('f-dispute')">✕ Clear (All)</button></div>
+        <div class="msel-actions"><button type="button" onclick="mselSelectAll('f-dispute')">✓ Select All</button><button type="button" onclick="mselClear('f-dispute')">✕ Clear (All)</button></div>
         <div class="msel-options" id="f-dispute-options"></div>
       </div>
     </div>
@@ -962,7 +973,7 @@ input:focus, select:focus, textarea:focus {
     <div class="msel" id="f-disp-resolved">
       <button type="button" class="msel-btn" onclick="mselToggle('f-disp-resolved')"><span class="msel-label">All</span><span class="msel-arrow">▾</span></button>
       <div class="msel-panel">
-        <div class="msel-actions"><button type="button" onclick="mselClear('f-disp-resolved')">✕ Clear (All)</button></div>
+        <div class="msel-actions"><button type="button" onclick="mselSelectAll('f-disp-resolved')">✓ Select All</button><button type="button" onclick="mselClear('f-disp-resolved')">✕ Clear (All)</button></div>
         <div class="msel-options" id="f-disp-resolved-options"></div>
       </div>
     </div>
@@ -972,7 +983,7 @@ input:focus, select:focus, textarea:focus {
     <div class="msel" id="f-opp">
       <button type="button" class="msel-btn" onclick="mselToggle('f-opp')"><span class="msel-label">All</span><span class="msel-arrow">▾</span></button>
       <div class="msel-panel">
-        <div class="msel-actions"><button type="button" onclick="mselClear('f-opp')">✕ Clear (All)</button></div>
+        <div class="msel-actions"><button type="button" onclick="mselSelectAll('f-opp')">✓ Select All</button><button type="button" onclick="mselClear('f-opp')">✕ Clear (All)</button></div>
         <div class="msel-options" id="f-opp-options"></div>
       </div>
     </div>
@@ -987,10 +998,19 @@ input:focus, select:focus, textarea:focus {
 <div id="quick-filters-bar" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px;padding:10px 14px;background:linear-gradient(135deg,#fafafa,#f7f5f5);border-radius:12px;border:1px solid rgba(232,90,115,0.15)">
   <span style="font-size:11px;font-weight:700;color:#4a7a9b;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap">Quick Filters:</span>
   <div style="flex:1 1 160px;min-width:140px">
+    <div class="msel" id="qf-fy">
+      <button type="button" class="msel-btn" onclick="mselToggle('qf-fy')"><span class="msel-label">All financial years</span><span class="msel-arrow">▾</span></button>
+      <div class="msel-panel">
+        <div class="msel-actions"><button type="button" onclick="mselSelectAll('qf-fy')">✓ Select All</button><button type="button" onclick="mselClear('qf-fy')">✕ Clear (All)</button></div>
+        <div class="msel-options" id="qf-fy-options"></div>
+      </div>
+    </div>
+  </div>
+  <div style="flex:1 1 160px;min-width:140px">
     <div class="msel" id="qf-month">
       <button type="button" class="msel-btn" onclick="mselToggle('qf-month')"><span class="msel-label">All months</span><span class="msel-arrow">▾</span></button>
       <div class="msel-panel">
-        <div class="msel-actions"><button type="button" onclick="mselClear('qf-month')">✕ Clear (All)</button></div>
+        <div class="msel-actions"><button type="button" onclick="mselSelectAll('qf-month')">✓ Select All</button><button type="button" onclick="mselClear('qf-month')">✕ Clear (All)</button></div>
         <div class="msel-options" id="qf-month-options"></div>
       </div>
     </div>
@@ -1000,7 +1020,7 @@ input:focus, select:focus, textarea:focus {
       <button type="button" class="msel-btn" onclick="mselToggle('qf-agent')"><span class="msel-label">All agents</span><span class="msel-arrow">▾</span></button>
       <div class="msel-panel">
         <input type="text" class="msel-search" placeholder="Search agents..." oninput="mselSearch('qf-agent',this.value)">
-        <div class="msel-actions"><button type="button" onclick="mselClear('qf-agent')">✕ Clear (All)</button></div>
+        <div class="msel-actions"><button type="button" onclick="mselSelectAll('qf-month-options')">✓ Select All</button><button type="button" onclick="mselClear('qf-agent')">✕ Clear (All)</button></div>
         <div class="msel-options" id="qf-agent-options"></div>
       </div>
     </div>
@@ -1010,7 +1030,7 @@ input:focus, select:focus, textarea:focus {
       <button type="button" class="msel-btn" onclick="mselToggle('qf-project')"><span class="msel-label">All projects</span><span class="msel-arrow">▾</span></button>
       <div class="msel-panel">
         <input type="text" class="msel-search" placeholder="Search projects..." oninput="mselSearch('qf-project',this.value)">
-        <div class="msel-actions"><button type="button" onclick="mselClear('qf-project')">✕ Clear (All)</button></div>
+        <div class="msel-actions"><button type="button" onclick="mselSelectAll('qf-project')">✓ Select All</button><button type="button" onclick="mselClear('qf-project')">✕ Clear (All)</button></div>
         <div class="msel-options" id="qf-project-options"></div>
       </div>
     </div>
@@ -1517,6 +1537,18 @@ input:focus, select:focus, textarea:focus {
 
     <div class="filters" style="margin-bottom:14px">
       <div class="filter-group">
+        <label>Financial Year (Lead Created)</label>
+        <select id="perf-f-fy" onchange="renderPerformanceMetrics()"><option value="">All financial years</option></select>
+      </div>
+      <div class="filter-group">
+        <label>Agent</label>
+        <select id="perf-f-agent" onchange="renderPerformanceMetrics()"><option value="">All agents</option></select>
+      </div>
+      <div class="filter-group">
+        <label>Project</label>
+        <select id="perf-f-project" onchange="renderPerformanceMetrics()"><option value="">All projects</option></select>
+      </div>
+      <div class="filter-group">
         <label>Month</label>
         <select id="kra-f-month" onchange="renderKRA()"><option value="">All months</option></select>
       </div>
@@ -1566,6 +1598,10 @@ input:focus, select:focus, textarea:focus {
   <div class="pd-fs-body">
 
     <div class="filters" style="margin-bottom:14px">
+      <div class="filter-group">
+        <label>Financial Year (SVD Date)</label>
+        <select id="perf-m-fy" onchange="renderPerformanceMetrics()"><option value="">All financial years</option></select>
+      </div>
       <div class="filter-group">
         <label>Month</label>
         <select id="perf-f-month" onchange="renderPerformanceMetrics()"><option value="">All months</option></select>
@@ -2599,6 +2635,7 @@ let VIEWER_USERNAME = null; // actual login username shown in header for viewer
 // USER_ACCOUNTS: { [username]: { role:'admin'|'agent'|'viewer', pin:'XXXX', agentName?:string, fullAccess?:bool } }
 const USERS_STORAGE_KEY = 'kohinoor_agent_users_v2';
 let AGENT_USERS = {};
+let DELETED_BUILT_IN_USERS = new Set(); // Admin-managed removals of built-in agent accounts
 
 // ── DEFAULT BUILT-IN ACCOUNTS (always available, cannot be deleted) ──
 const DEFAULT_ADMIN = { username:'shiva.gainwar', pin:'4746', role:'admin' };
@@ -2636,7 +2673,7 @@ const SUB_SOURCE_MAP={'Digital':['Facebook','Google Ads','Conversion AI','Instag
 // Bump this string every time you hand over a freshly generated copy of this file.
 // On load, if this differs from what's stored in the browser, all agent logins
 // from the previous file are wiped automatically (see initDashboard()).
-const DASHBOARD_BUILD_VERSION = 'v54-2026-06-24-locationfix';
+const DASHBOARD_BUILD_VERSION = 'v60-2026-12-05-select-all-performance-fy';
 
 // ── KOHINOOR WEBSITE PROJECT MASTER DATA (fetched from kohinoorpune.com) ──
 const KOHINOOR_WEBSITE_PROJECTS = [
@@ -2678,14 +2715,19 @@ let SV_TARGETS = {}; // { agentName: { svTarget:number, bookingTarget:number } }
 let ATTENDANCE_RECORDS = {}; // {agentName: {YYYY-MM-DD: 'P'|'WO'|'CO'|'AB'|'PL'|'PH'|'ABSC'|'T'|'R'}}
 let AGENT_META = {}; // {agentName: {empId, joinDate}}
 
+function safeParseLocalJSON(key, fallback){ try { return JSON.parse(localStorage.getItem(key)||'null') ?? fallback; } catch(e){ return fallback; } }
 function buildStateSnapshot(){
   return {
     data, leadData, EXTRA_SOURCES, EXTRA_PROJECTS, EXTRA_AGENTS, EXTRA_SM,
     PROJECT_INV, TYPOLOGY_OPTIONS, CAB_RECORDS, QUALITY_CALLS, KRA_TARGETS,
     TEAM_LEADS, AGENT_TEAM_LEAD, SUB_SOURCE_MAP, CAMPAIGNS,
-    AGENT_USERS, QUALITY_PARAMS, MONTHLY_INVOICES,
+    AGENT_USERS, DELETED_BUILT_IN_USERS: Array.from(DELETED_BUILT_IN_USERS), QUALITY_PARAMS, MONTHLY_INVOICES,
     TRAINING_RECORDS, ATTENDANCE_RECORDS, AGENT_META, SV_TARGETS,
     PROJECT_CARD_ORDER,
+    // Settings/account configuration must travel with the shared snapshot.
+    PIN_OVERRIDES: safeParseLocalJSON('kh_pin_overrides', {}),
+    SECURITY_QA: safeParseLocalJSON('kh_security_qa', {}),
+    DELETE_PASSWORD: DELETE_PASSWORD,
     DELETED_RAW_IDS: Array.from(DELETED_RAW_IDS),
     EXTRA_RECORDS: EXTRA_RECORDS,
     savedAt: new Date().toISOString()
@@ -2732,9 +2774,12 @@ function applyStateSnapshot(snap){
   AGENT_TEAM_LEAD = snap.AGENT_TEAM_LEAD || {};
   if(snap.SUB_SOURCE_MAP){ Object.keys(snap.SUB_SOURCE_MAP).forEach(k=>{ SUB_SOURCE_MAP[k]=snap.SUB_SOURCE_MAP[k]; }); }
   CAMPAIGNS = snap.CAMPAIGNS || [];
-  // AGENT_USERS are intentionally NOT restored from main snapshot —
-  // they are managed separately under USERS_STORAGE_KEY so version-bump resets work correctly
-  // if(snap.AGENT_USERS) AGENT_USERS = snap.AGENT_USERS;
+  // Restore shared user management so created/deleted users work across devices.
+  if(snap.AGENT_USERS && typeof snap.AGENT_USERS === 'object') { AGENT_USERS = snap.AGENT_USERS; try{localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(AGENT_USERS));}catch(e){} }
+  if(Array.isArray(snap.DELETED_BUILT_IN_USERS)) DELETED_BUILT_IN_USERS = new Set(snap.DELETED_BUILT_IN_USERS);
+  if(snap.PIN_OVERRIDES && typeof snap.PIN_OVERRIDES === 'object') { try{localStorage.setItem('kh_pin_overrides', JSON.stringify(snap.PIN_OVERRIDES));}catch(e){} }
+  if(snap.SECURITY_QA && typeof snap.SECURITY_QA === 'object') { try{localStorage.setItem('kh_security_qa', JSON.stringify(snap.SECURITY_QA));}catch(e){} }
+  if(snap.DELETE_PASSWORD) { DELETE_PASSWORD = snap.DELETE_PASSWORD; try{localStorage.setItem('kh_delete_password', DELETE_PASSWORD);}catch(e){} }
   if(Array.isArray(snap.QUALITY_PARAMS) && snap.QUALITY_PARAMS.length) QUALITY_PARAMS = snap.QUALITY_PARAMS;
   MONTHLY_INVOICES = snap.MONTHLY_INVOICES || {};
   TRAINING_RECORDS = snap.TRAINING_RECORDS || [];
@@ -2742,6 +2787,13 @@ function applyStateSnapshot(snap){
   AGENT_META = snap.AGENT_META || {};
   SV_TARGETS = snap.SV_TARGETS || snap.INCENTIVE_TARGETS || {}; // INCENTIVE_TARGETS = key used by older saved data
   return true;
+}
+
+let _cloudPushTimer = null;
+function scheduleCloudPush(){
+  if(!SYNC_API_URL) return;
+  if(_cloudPushTimer) clearTimeout(_cloudPushTimer);
+  _cloudPushTimer = setTimeout(()=>{ _cloudPushTimer=null; if(CLOUD_SYNCING){ scheduleCloudPush(); return; } pushToCloud(buildStateSnapshot()); }, 1000);
 }
 
 // persistState: called after every add/edit/delete throughout the dashboard.
@@ -2767,7 +2819,7 @@ function persistState(){
       }catch(e2){ console.error('PROJECT_INV save failed entirely:', e2); }
     }
     updateSaveIndicator(true, snapshot.savedAt);
-    pushToCloud(snapshot);
+    scheduleCloudPush();
   }catch(e){
     console.error('Local save failed', e);
     updateSaveIndicator(false);
@@ -2885,22 +2937,8 @@ async function pushToCloud(snapshot){
   CLOUD_SYNCING = true;
   updateCloudIndicator('syncing');
   try{
-    // Lightweight conflict check: has someone else saved since we last knew about the cloud copy?
-    const current = await fetchCloudState();
-    if(current && current.savedAt && CLOUD_LAST_SYNCED_AT && current.savedAt !== CLOUD_LAST_SYNCED_AT){
-      const loadTheirs = confirm('Someone else updated the shared data since you last synced.\n\nOK = load THEIR latest changes (recommended)\nCancel = overwrite with what you see now on your screen');
-      if(loadTheirs){
-        applyStateSnapshot(current);
-        CLOUD_LAST_SYNCED_AT = current.savedAt;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
-        populateFilters(); updateSubSourceOptions(); populateProjectDetailsDropdowns();
-        render();
-        updateSaveIndicator(true, current.savedAt);
-        updateCloudIndicator('synced', current.savedAt);
-        CLOUD_SYNCING=false;
-        return;
-      }
-    }
+    // Auto-save without blocking dialogs. The dashboard polls for remote updates
+    // every second; a local edit is pushed as the latest snapshot.
     const res = await fetch(SYNC_API_URL, {
       method:'POST',
       headers:{'Content-Type':'text/plain;charset=utf-8'},
@@ -3052,7 +3090,76 @@ function weekDisplayMap(dataArr){
   return map;
 }
 
-function getYear(dateStr){ return dateStr ? dateStr.substring(0,4) : ''; }
+function getLeadCreatedDate(r){
+  if(!r || typeof r!=='object') return '';
+  // Accommodate the dashboard's display labels and common Supabase/CSV column names.
+  const keys=['Lead Created Date','lead created date','LeadCreatedDate','lead_created_date','lead_created_at','created_at','Lead Created','lead created'];
+  for(const k of keys){
+    const v=r[k];
+    if(v!==null && v!==undefined && String(v).trim()!=='') return String(v).trim();
+  }
+  return '';
+}
+function getYear(dateStr){
+  if(dateStr===null || dateStr===undefined || dateStr==='') return '';
+  const s=String(dateStr).trim();
+  // ISO date/timestamp: 2025-04-30 or 2025-04-30T12:00:00Z
+  let m=s.match(/^((?:19|20|21)\d{2})(?:[-/.T\s]|$)/);
+  if(m) return m[1];
+  // Numeric dates: 30/04/2025, 30-04-25, 30.04.2025
+  m=s.match(/^\d{1,2}[\/.-]\d{1,2}[\/.-](\d{2}|\d{4})$/);
+  if(m){
+    let y=m[1];
+    if(y.length===2) y=(Number(y)>=70?'19':'20')+y;
+    return /^(19|20|21)\d{2}$/.test(y)?y:'';
+  }
+  // Display dates used in the dashboard/table, e.g. 1-Apr-26 or 29-Mar-26.
+  m=s.match(/^\d{1,2}[-\s]([A-Za-z]{3,9})[-\s](\d{2}|\d{4})(?:\b|$)/);
+  if(m){
+    const months={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+    if(Object.prototype.hasOwnProperty.call(months,m[1].slice(0,3).toLowerCase())){
+      let y=m[2];
+      if(y.length===2) y=(Number(y)>=70?'19':'20')+y;
+      return /^(19|20|21)\d{2}$/.test(y)?y:'';
+    }
+  }
+  // Excel serials / other numeric values should not be mistaken for years.
+  return '';
+}
+function getLeadCreatedYear(r){ return getYear(getLeadCreatedDate(r)); }
+function getSvdDate(r){
+  if(!r || typeof r!=='object') return '';
+  const keys=['SVD Date','Svd Date','svd date','SVD_Date','svd_date','svd_date__c','Site Visit Date','site_visit_date','visit_date'];
+  for(const k of keys){ const v=r[k]; if(v!==null && v!==undefined && String(v).trim()!=='') return String(v).trim(); }
+  return '';
+}
+function getSvdParts(r){
+  const s=getSvdDate(r); if(!s) return null;
+  let m=s.match(/^((?:19|20|21)\d{2})[-/.](\d{1,2})[-/.](\d{1,2})(?:[T\s].*)?$/);
+  if(m){ const mo=Number(m[2]); if(mo>=1&&mo<=12) return {year:Number(m[1]),month:mo}; }
+  m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2}|\d{4})$/);
+  if(m){ let y=m[3]; if(y.length===2)y=(Number(y)>=70?'19':'20')+y; const a=Number(m[1]),b=Number(m[2]); if(a>=1&&a<=31&&b>=1&&b<=12)return {year:Number(y),month:b}; }
+  m=s.match(/^(\d{1,2})[-\s]([A-Za-z]{3,9})[-\s](\d{2}|\d{4})(?:\b|$)/);
+  if(m){ const months={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12}; const mo=months[m[2].slice(0,3).toLowerCase()]; let y=m[3]; if(y.length===2)y=(Number(y)>=70?'19':'20')+y; if(mo)return {year:Number(y),month:mo}; }
+  const d=new Date(s); if(!Number.isNaN(d.getTime())) return {year:d.getFullYear(),month:d.getMonth()+1};
+  return null;
+}
+function getSvdFinancialYearLabel(r){ const p=getSvdParts(r); if(!p)return ''; const start=p.month>=4?p.year:p.year-1; return 'FY '+start; }
+function getLeadCreatedParts(r){
+  const s=getLeadCreatedDate(r);
+  if(!s) return null;
+  let m=s.match(/^((?:19|20|21)\d{2})[-/.](\d{1,2})[-/.](\d{1,2})(?:[T\s].*)?$/);
+  if(m){ const mo=Number(m[2]); if(mo>=1&&mo<=12) return {year:Number(m[1]),month:mo}; }
+  m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2}|\d{4})$/);
+  if(m){ let y=m[3]; if(y.length===2)y=(Number(y)>=70?'19':'20')+y; const a=Number(m[1]),b=Number(m[2]); if(a>=1&&a<=31&&b>=1&&b<=12)return {year:Number(y),month:b}; }
+  m=s.match(/^(\d{1,2})[-\s]([A-Za-z]{3,9})[-\s](\d{2}|\d{4})(?:\b|$)/);
+  if(m){ const months={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12}; const mo=months[m[2].slice(0,3).toLowerCase()]; let y=m[3]; if(y.length===2)y=(Number(y)>=70?'19':'20')+y; if(mo)return {year:Number(y),month:mo}; }
+  // Last-resort parse for ISO timestamps or browser-recognized date values.
+  const d=new Date(s); if(!Number.isNaN(d.getTime())) return {year:d.getFullYear(),month:d.getMonth()+1};
+  return null;
+}
+function getFinancialYearLabel(r){ const p=getLeadCreatedParts(r); if(!p)return ''; const start=p.month>=4?p.year:p.year-1; return 'FY '+start; }
+function currentFinancialYearStart(){ const d=new Date(); return d.getMonth()+1>=4?d.getFullYear():d.getFullYear()-1; }
 
 function calcLTW(svd, lcd){
   if(!svd || !lcd) return 0;
@@ -3137,6 +3244,8 @@ function mselToggleValue(id, val){
   if(MSEL[id].has(val)) MSEL[id].delete(val); else MSEL[id].add(val);
   mselRenderLabel(id);
   mselOnChange(id);
+  // Auto-hide every filter panel immediately after a value is selected.
+  document.querySelectorAll('.msel.open').forEach(m=>m.classList.remove('open'));
 }
 
 function mselClearSilent(id){
@@ -3166,6 +3275,7 @@ function mselSelectAll(id){
   mselRenderOptions(id);
   mselRenderLabel(id);
   mselOnChange(id);
+  document.querySelectorAll('.msel.open').forEach(m=>m.classList.remove('open'));
 }
 
 function mselSetSelection(id, values){
@@ -3213,6 +3323,9 @@ const QF_SYNC = { 'qf-month':'f-month', 'qf-agent':'f-agent', 'qf-project':'f-pr
 
 function mselOnChange(id){
   if(id==='f-source') onSourceFilterChangeMsel();
+  // Keep the two date filters independent: Quick Filter Financial Year filters
+  // by SVD Date; Advanced Filter Lead Created Year filters by Lead Created Date.
+  // Do not clear or overwrite either selection when the other is changed.
   // Sync paired quick/main filter silently so both always show the same selection
   const paired = QF_SYNC[id];
   if(paired){
@@ -3232,6 +3345,7 @@ document.addEventListener('click', function(e){
 
 function getFiltered(){
   WEEK_DISPLAY = weekDisplayMap(data);
+  const financialYears = mselValues('qf-fy');
   const fy = mselValues('f-year');
   // Month: combine main and quick-filter selections (union) so either panel works independently
   const fmMain = mselValues('f-month'); const fmQf = mselValues('qf-month');
@@ -3253,7 +3367,10 @@ function getFiltered(){
   const fdr = mselValues('f-disp-resolved');
   const fo = mselValues('f-opp');
   return data.filter(r=>{
-    if(fy.length && !fy.includes(getYear(r['Lead Created Date']))) return false;
+    // Independent date filters: qf-fy uses SVD Date, f-year uses Lead Created Date.
+    // If both are selected, both conditions apply; neither silently disables the other.
+    if(financialYears.length && !financialYears.includes(getSvdFinancialYearLabel(r))) return false;
+    if(fy.length && !fy.includes(getLeadCreatedYear(r))) return false;
     if(fm.length && !fm.includes(r.Month)) return false;
     if(fw.length && !fw.includes(WEEK_DISPLAY[r.Week_Label]||r.Week_Label)) return false;
     if(fpt.length && !fpt.includes(r['Project Type'])) return false;
@@ -3283,7 +3400,10 @@ function properCase(s){
 function populateFilters(){
   WEEK_DISPLAY_CACHE = null; // data may have been mutated (add/edit/delete/import) — force fresh recompute here
   WEEK_DISPLAY = weekDisplayMap(data);
-  const years = uniq(data.map(r=>getYear(r['Lead Created Date'])));
+  // Build year options from both active records and original RAW records so years remain available after sync/import/filter changes.
+  const yearValues = [...(Array.isArray(data)?data:[]), ...(Array.isArray(RAW)?RAW:[])].map(r=>getLeadCreatedYear(r))
+    .filter(y=>/^\d{4}$/.test(y));
+  const years = [...new Set(yearValues)].sort((a,b)=>Number(a)-Number(b));
   const months = MONTHS.filter(m=>data.some(r=>r.Month===m));
   const weeks = [...new Set(data.map(r=>WEEK_DISPLAY[r.Week_Label]||r.Week_Label))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
   const agents = uniq([...data.map(r=>r['Presales Owner']),...EXTRA_AGENTS]);
@@ -3303,7 +3423,10 @@ function populateFilters(){
   mselSetOptions('f-disp-resolved',['Yes','No'],'All');
   mselSetOptions('f-opp',['Yes','No'],'All');
 
-  // ── Populate Quick Filters (mirror of main filters) ──
+  // ── Populate Quick Filters ──
+  const currentFY=currentFinancialYearStart();
+  const financialYearOptions=[0,1,2,3].map(offset=>'FY '+(currentFY-offset));
+  mselSetOptions('qf-fy',financialYearOptions,'All financial years');
   mselSetOptions('qf-month',months,'All months');
   mselSetOptions('qf-agent',agents,'All agents');
   mselSetOptions('qf-project',projects,'All projects');
@@ -3491,7 +3614,7 @@ function renderTeamMappingTable(){
 }
 
 function resetFilters(){
-  ['f-year','f-month','f-week','f-ptype','f-agent','f-teamlead','f-project','f-source','f-subsource','f-dispute','f-disp-resolved','f-opp'].forEach(id=>mselClearSilent(id));
+  ['qf-fy','f-year','f-month','f-week','f-ptype','f-agent','f-teamlead','f-project','f-source','f-subsource','f-dispute','f-disp-resolved','f-opp'].forEach(id=>mselClearSilent(id));
   onSourceFilterChangeMsel();
   render();
   updateFilterBadge&&updateFilterBadge();
@@ -3499,7 +3622,7 @@ function resetFilters(){
 
 // ── REFRESH ENTIRE DASHBOARD: reset every filter everywhere, show current month only ──
 function clearAllFilters(){
-  ['f-year','f-month','f-week','f-ptype','f-agent','f-teamlead','f-project','f-source','f-subsource','f-dispute','f-disp-resolved','f-opp',
+  ['qf-fy','f-year','f-month','f-week','f-ptype','f-agent','f-teamlead','f-project','f-source','f-subsource','f-dispute','f-disp-resolved','f-opp',
    'qf-month','qf-agent','qf-project'].forEach(id=>mselClearSilent(id));
   onSourceFilterChangeMsel();
   render();
@@ -3507,7 +3630,7 @@ function clearAllFilters(){
 
 function refreshEntireDashboard(){
   // Main filter bar — clear everything, then re-apply current month
-  ['f-year','f-week','f-ptype','f-agent','f-teamlead','f-project','f-source','f-subsource','f-dispute','f-disp-resolved','f-opp',
+  ['qf-fy','f-year','f-week','f-ptype','f-agent','f-teamlead','f-project','f-source','f-subsource','f-dispute','f-disp-resolved','f-opp',
    'qf-agent','qf-project'].forEach(id=>mselClearSilent(id));
   onSourceFilterChangeMsel();
   GLOBAL_SEARCH='';
@@ -3861,6 +3984,7 @@ function changeDeletePassword(){
   if(next.trim()!==confirmNext.trim()){ if(msgEl){msgEl.textContent='⚠️ Passwords did not match. Not changed.';msgEl.style.color='#ee5878';} return; }
   DELETE_PASSWORD = next.trim();
   try{ localStorage.setItem('kh_delete_password', DELETE_PASSWORD); }catch(e){}
+  persistState();
   if(msgEl){ msgEl.textContent='✅ Delete password updated.'; msgEl.style.color='#1fae66'; }
 }
 
@@ -6888,13 +7012,28 @@ function closePerfFullscreen(){
   document.body.style.overflow='';
 }
 function populatePerfMonthDropdown(){
-  const sel=document.getElementById('perf-f-month');
-  if(!sel || sel.options.length>1) return;
-  MONTHS.forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m;sel.appendChild(o)});
+  const perfSvdFy=document.getElementById('perf-m-fy');
+  if(perfSvdFy){
+    const keep=perfSvdFy.value;
+    const start=currentFinancialYearStart();
+    perfSvdFy.innerHTML='<option value="">All financial years</option>';
+    [0,1,2,3].forEach(i=>{
+      const y=start-i, label='FY '+y, o=document.createElement('option');
+      o.value=label; o.textContent=label+' (Apr '+String(y).slice(-2)+' – Mar '+String(y+1).slice(-2)+')';
+      perfSvdFy.appendChild(o);
+    });
+    if([...perfSvdFy.options].some(o=>o.value===keep)) perfSvdFy.value=keep;
+  }
+  const monthSel=document.getElementById('perf-f-month');
+  if(monthSel && monthSel.options.length<=1) MONTHS.forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m;monthSel.appendChild(o)});
+  const fySel=document.getElementById('perf-f-fy');
+  if(fySel){ const keep=fySel.value; const start=currentFinancialYearStart(); fySel.innerHTML='<option value="">All financial years</option>';
+    [0,1,2,3].forEach(i=>{const label='FY '+(start-i);const o=document.createElement('option');o.value=label;o.textContent=label+' (Apr '+String(start-i).slice(-2)+' – Mar '+String(start-i+1).slice(-2)+')';fySel.appendChild(o)}); if([...fySel.options].some(o=>o.value===keep))fySel.value=keep;
+  }
+  [['perf-f-agent',uniq(data.map(r=>r['Presales Owner']),'All agents')],['perf-f-project',uniq(data.map(r=>r['Project Name']),'All projects')]].forEach(([id,values])=>{const sel=document.getElementById(id);if(!sel)return;const keep=sel.value;const label=id==='perf-f-agent'?'All agents':'All projects';sel.innerHTML=`<option value="">${label}</option>`;values.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;sel.appendChild(o)});if([...sel.options].some(o=>o.value===keep))sel.value=keep;});
 }
 function resetPerfFilters(){
-  document.getElementById('perf-f-month').value='';
-  document.getElementById('perf-f-quarter').value='';
+  ['perf-m-fy','perf-f-month','perf-f-quarter','perf-f-fy','perf-f-agent','perf-f-project'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
   renderPerformanceMetrics();
 }
 function togglePerfAllFields(){
@@ -6908,14 +7047,25 @@ function togglePerfAllFields(){
   renderPerformanceMetrics();
 }
 function getPerfFiltered(){
-  const month=document.getElementById('perf-f-month').value;
-  const quarter=document.getElementById('perf-f-quarter').value;
+  const svdFy=document.getElementById('perf-m-fy')?.value||'';
+  const month=document.getElementById('perf-f-month')?.value||'';
+  const quarter=document.getElementById('perf-f-quarter')?.value||'';
+  const fy=document.getElementById('perf-f-fy')?.value||'';
+  const agent=document.getElementById('perf-f-agent')?.value||'';
+  const project=document.getElementById('perf-f-project')?.value||'';
   let d=data;
+  // Performance Metrics FY follows Quick Filters: calculate from SVD Date.
+  if(svdFy) d=d.filter(r=>getSvdFinancialYearLabel(r)===svdFy);
+  // Existing Lead Created FY control remains separate and independent.
+  if(fy) d=d.filter(r=>getFinancialYearLabel(r)===fy);
   if(quarter && QUARTER_MONTHS[quarter]) d=d.filter(r=>QUARTER_MONTHS[quarter].includes(r.Month));
   if(month) d=d.filter(r=>r.Month===month);
+  if(agent) d=d.filter(r=>r['Presales Owner']===agent);
+  if(project) d=d.filter(r=>r['Project Name']===project);
   return d;
 }
 function renderPerformanceMetrics(){
+  populatePerfMonthDropdown();
   const d=getPerfFiltered();
   const agents=uniq(d.map(r=>r['Presales Owner']));
   const rows=agents.map(a=>{
@@ -7546,6 +7696,55 @@ function switchAddTab(tab){
     tabSingle.style.borderBottom = isBulk ? '3px solid transparent' : '3px solid #ee5878';
   }
 }
+function parseCSVLine(line){
+  const out=[]; let value=''; let quoted=false;
+  for(let i=0;i<line.length;i++){
+    const ch=line[i];
+    if(ch==='"' && quoted && line[i+1]==='"'){ value+='"'; i++; }
+    else if(ch==='"'){ quoted=!quoted; }
+    else if(ch===',' && !quoted){ out.push(value.trim()); value=''; }
+    else value+=ch;
+  }
+  out.push(value.trim()); return out;
+}
+function normalizeCSVHeader(h){
+  return String(h||'').replace(/^\uFEFF/,'').trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+}
+function canonicalCSVHeader(h){
+  const n=normalizeCSVHeader(h);
+  const aliases={
+    opportunityname:['opportunityname','oppname','opportunity','opptitle','opportunitytitle','oppname1','opportunityidname'],
+    clientname:['clientname','customername','leadname','contactname'],
+    presalesowner:['presalesowner','agent','agentname','presalesagent','owner'],
+    projectname:['projectname','project','projecttitle'],
+    leadcreateddate:['leadcreateddate','createddate','leaddate'],
+    svddate:['svddate','sitevisitdate','visitdate'],
+    leadid:['leadid','leadidnumber'],
+    newleadid:['newleadid'],
+    teamlead:['teamlead','tlname'],
+    projecttype:['projecttype','type'],
+    leadsource:['leadsource','source'],
+    subsource:['subsource','leadsubsource'],
+    newleadsubsource:['newleadsubsource'],
+    cifno:['cifno','cifnumber'],
+    smname:['smname','salesmanager'],
+    opptagged:['opptagged','opportunitytagged'],
+    svstatus:['svstatus','sitevisitstatus'],
+    disputeresolved:['disputeresolved'],
+    cpdispute:['cpdispute'],
+    bookingstatus:['bookingstatus'],
+    ltwdays:['ltwdays'],
+    taggingstatus:['taggingstatus'],
+    remarks:['remarks','remark','comments']
+  };
+  for(const [canonical,vals] of Object.entries(aliases)) if(vals.includes(n)) return canonical;
+  return n;
+}
+function csvColumnIndex(headers, names){
+  const wanted=(Array.isArray(names)?names:[names]).map(normalizeCSVHeader);
+  return headers.findIndex(h=>wanted.includes(normalizeCSVHeader(h)) || wanted.some(w=>w && normalizeCSVHeader(h).includes(w)));
+}
+
 function handleBulkCSV(evt){
   if(IS_VIEWER || (CURRENT_AGENT && !IS_ADMIN)){ alert('⛔ Read-only access. Contact Admin.'); evt.target.value=''; return; }
   const file=evt.target.files[0];if(!file)return;
@@ -7554,12 +7753,21 @@ function handleBulkCSV(evt){
     try{
       const lines=e.target.result.split(/\r?\n/).filter(l=>l.trim());
       if(!lines.length){document.getElementById('bulk-msg').className='msg err';document.getElementById('bulk-msg').textContent='Empty file.';return;}
-      const hdrs=lines[0].split(',').map(h=>h.trim().replace(/^"|"$/g,''));
+      const hdrs=parseCSVLine(lines[0]).map(h=>canonicalCSVHeader(h));
       let added=0;
       for(let i=1;i<lines.length;i++){
-        const vals=lines[i].split(',').map(v=>v.trim().replace(/^"|"$/g,''));
+        const vals=parseCSVLine(lines[i]);
         if(vals.length<3)continue;
-        const rec={};hdrs.forEach((h,j)=>rec[h]=vals[j]||'-');
+        const rec={};hdrs.forEach((h,j)=>{ if(h) rec[h]=vals[j]!==undefined && vals[j]!=='' ? vals[j] : '-'; });
+        // Preserve Opportunity Name exactly as supplied (including underscores and unit suffixes).
+        const oppIdx=csvColumnIndex(parseCSVLine(lines[0]), ['opportunityname','oppname','opportunity','opptitle','opportunitytitle']);
+        if(oppIdx>=0 && vals[oppIdx]!==undefined && vals[oppIdx].trim()) rec['opportunityname']=vals[oppIdx].trim();
+        if(rec['opportunityname']!==undefined) rec['Opportunity Name']=rec['opportunityname'];
+        if(rec['opportunityname']===undefined && rec['Opportunity Name']===undefined) rec['Opportunity Name']='-';
+        // Convert common normalized CSV headers to the dashboard's canonical field names.
+        const fieldNames={svddate:'SVD Date',leadcreateddate:'Lead Created Date',month:'Month',cifno:'CIF No',leadid:'Lead ID',newleadid:'New Lead ID',clientname:'Client Name',presalesowner:'Presales Owner',teamlead:'Team Lead',projecttype:'Project Type',projectname:'Project Name',leadsource:'Lead Source',subsource:'Sub Source',newleadsubsource:'New Lead Sub Source',svstatus:'SV Status',opptagged:'Opp Tagged',cpdispute:'CP Dispute',disputeresolved:'Dispute Resolved',bookingstatus:'Booking Status',ltwdays:'LTW Days',remarks:'Remarks',smname:'SM Name',taggingstatus:'Tagging Status'};
+        Object.keys(fieldNames).forEach(k=>{ if(rec[k]!==undefined && rec[fieldNames[k]]===undefined) rec[fieldNames[k]]=rec[k]; });
+        if(rec['Opportunity Name']===undefined && rec.opportunityname!==undefined) rec['Opportunity Name']=rec.opportunityname;
         if(rec['Project Name']) rec['Project Name']=properCase(rec['Project Name']);
         // auto-calc LTW
         const svd=rec['SVD Date']||rec['svd date']||'';
@@ -7612,8 +7820,8 @@ function handlePlusBulkCSV(evt){
     try{
       const lines=e.target.result.split(/\r?\n/).filter(l=>l.trim());
       if(!lines.length){ msgEl.style.color='#901414'; msgEl.textContent='Empty file.'; return; }
-      const hdrs=lines[0].split(',').map(h=>h.trim().replace(/^"|"$/g,'').toLowerCase());
-      const idx=name=>hdrs.findIndex(h=>h.replace(/\s+/g,'').includes(name.replace(/\s+/g,'')));
+      const hdrs=parseCSVLine(lines[0]).map(h=>h.trim());
+      const idx=name=>{ const aliases={opportunityname:['opportunity name','opp name','opportunity','opp title'],presalesowner:['presales owner','agent name','agent'],projectname:['project name','project'],leadcreateddate:['lead created date','created date'],svddate:['svd date','site visit date']}; return csvColumnIndex(hdrs,[name,...(aliases[name]||[])]); };
       const svdIdx=idx('svddate'),lcdIdx=idx('leadcreateddate'),monthIdx=idx('month'),
             agentIdx=idx('presalesowner'),clientIdx=idx('clientname'),projIdx=idx('projectname'),
             ptypeIdx=idx('projecttype'),sourceIdx=idx('leadsource'),subIdx=idx('subsource'),
@@ -7627,7 +7835,7 @@ function handlePlusBulkCSV(evt){
       function getVal(vals,i){ return i>=0&&vals[i]!==undefined?vals[i].trim().replace(/^"|"$/g,''):'-'; }
       for(let i=1;i<lines.length;i++){
         const raw=lines[i]; if(!raw.trim()) continue;
-        const vals=raw.split(',').map(v=>v.trim().replace(/^"|"$/g,''));
+        const vals=parseCSVLine(raw);
         const svd=getVal(vals,svdIdx);
         const lcd=getVal(vals,lcdIdx)||svd;
         const rec={
@@ -8631,12 +8839,12 @@ try{
     const VERSION_KEY = 'kohinoor_dashboard_build_version';
     const lastVersion = localStorage.getItem(VERSION_KEY);
     if(lastVersion !== DASHBOARD_BUILD_VERSION){
-      // New file version detected — clear all user accounts and session so admin must re-create users
-      localStorage.removeItem(USERS_STORAGE_KEY);
-      sessionStorage.removeItem('kh_login');
-      sessionStorage.removeItem('kh_agent');
-      localStorage.removeItem('kohinoor_agent_users_v1'); // clear old key too
-      AGENT_USERS = {}; // Clear in-memory users too
+      // Upgrading dashboard code must never delete existing user accounts or logins.
+      // Keep the current session and migrate any legacy user list if present.
+      if(!localStorage.getItem(USERS_STORAGE_KEY)){
+        const legacy = localStorage.getItem('kohinoor_agent_users_v1');
+        if(legacy) localStorage.setItem(USERS_STORAGE_KEY, legacy);
+      }
       localStorage.setItem(VERSION_KEY, DASHBOARD_BUILD_VERSION);
     }
   }catch(e){ console.warn('Version check failed', e); }
@@ -8700,11 +8908,11 @@ try{
     if(ind){ ind.textContent='No saved data yet on this device — using sample data'; ind.style.color='#19638f'; }
   }
   updateCloudIndicator(cloudOk ? 'synced' : (cloudReached ? 'empty' : (SYNC_API_URL ? 'error' : 'not-configured')), CLOUD_LAST_SYNCED_AT);
-  // Auto cloud sync — checks every 15s, but only rebuilds the dashboard when the
-  // cloud copy has actually changed (see syncNow), so it never interrupts active use.
+  // Poll shared server state at a modest cadence; avoid needless requests while hidden.
+  // Local edits still push automatically after a short debounce.
   setInterval(()=>{
-    if(SYNC_API_URL && !CLOUD_SYNCING) syncNow({silent:true});
-  }, 15000);
+    if(document.visibilityState==='visible' && SYNC_API_URL && !CLOUD_SYNCING) syncNow({silent:true});
+  }, 5000);
   // After initial render, patch render to keep badge fresh
   const _baseRender=render;
   window.render=function(){_baseRender();updateFilterBadge();};
@@ -8797,8 +9005,9 @@ function loadAgentUsers(){
   }catch(e){}
 }
 function saveAgentUsers(){
-  localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(AGENT_USERS));
+  try{ localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(AGENT_USERS)); }catch(e){ console.error('Could not save users locally',e); }
   persistState();
+  if(SYNC_API_URL) scheduleCloudPush();
 }
 function agentNameToUsername(name){
   // "Rohan Mehta" → "rohan.mehta"
@@ -8851,6 +9060,7 @@ function setSecurityQuestion(username){
   const qa = loadSecurityQA();
   qa[username] = { question: question.trim(), answerHash: _loHash(answer) };
   saveSecurityQA(qa);
+  persistState();
   const msgEl = document.getElementById('um-msg');
   if(msgEl){ msgEl.textContent = `✅ Recovery question set for "${username}". They can now use "Forgot PIN?" on the login screen.`; msgEl.style.color = '#157a45'; }
   renderUserList();
@@ -8870,11 +9080,14 @@ function _loSetNewPin(username, newPin){
     const overrides = JSON.parse(localStorage.getItem('kh_pin_overrides')||'{}');
     overrides[username] = newPin;
     localStorage.setItem('kh_pin_overrides', JSON.stringify(overrides));
+    persistState();
   }catch(e){}
 }
 function deleteAgentUser(username){
   if(!confirm(`Delete user "${username}"?`)) return;
+  if(BUILT_IN_AGENTS.some(a=>a.username===username)) DELETED_BUILT_IN_USERS.add(username);
   delete AGENT_USERS[username];
+  try{ const qa=loadSecurityQA(); delete qa[username]; saveSecurityQA(qa); const pins=safeParseLocalJSON('kh_pin_overrides',{}); delete pins[username]; localStorage.setItem('kh_pin_overrides',JSON.stringify(pins)); }catch(e){}
   saveAgentUsers();
   renderUserList();
 }
@@ -8908,32 +9121,36 @@ function renderUserList(){
   if(!list) return;
   const users = Object.keys(AGENT_USERS);
   // Also show built-in agents that aren't already in AGENT_USERS
-  const builtInExtra = BUILT_IN_AGENTS.filter(b=>!AGENT_USERS[b.username]);
+  const builtInExtra = BUILT_IN_AGENTS.filter(b=>!AGENT_USERS[b.username] && !DELETED_BUILT_IN_USERS.has(b.username));
   const builtInRows = builtInExtra.map(b=>`
-    <div style="display:flex;align-items:center;gap:10px;background:#f0fff4;border:1.5px solid #b8e8c8;border-radius:10px;padding:10px 14px">
-      <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#157a45,#1fae66);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;flex-shrink:0">${b.agentName.charAt(0).toUpperCase()}</div>
+    <div style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #dde8f0;border-radius:10px;padding:12px 14px">
+      <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#1a3a5c,#19638f);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;flex-shrink:0">${b.agentName.charAt(0).toUpperCase()}</div>
       <div style="flex:1">
-        <div style="font-weight:800;color:#0f2236;font-size:13px">${b.agentName} <span style="background:#c8f0db;color:#106036;border-radius:10px;padding:1px 8px;font-size:10px;font-weight:800;margin-left:4px">Built-in</span></div>
+        <div style="font-weight:800;color:#0f2236;font-size:13px">${b.agentName}</div>
         <div style="font-size:11px;color:#5a7a96;font-weight:600">@${b.username} · PIN: ${b.pin}</div>
       </div>
-      <div style="font-size:11px;color:#50505f;font-weight:700">🔒 Agent</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+        <button onclick="resetBuiltInPin('${b.username}')" style="background:linear-gradient(135deg,#1a3a5c,#19638f);color:#fff;border:none;border-radius:6px;padding:5px 12px;font-size:11px;cursor:pointer;font-weight:700">🔑 Reset PIN</button>
+        <button onclick="setSecurityQuestion('${b.username}')" style="background:${_loHasSecurityQA(b.username)?'linear-gradient(135deg,#1a3a5c,#19638f)':'linear-gradient(135deg,#8a6d1a,#c99a2e)'};color:#fff;border:none;border-radius:6px;padding:5px 12px;font-size:11px;cursor:pointer;font-weight:700">🛡️ ${_loHasSecurityQA(b.username)?'Recovery Q Set':'Set Recovery Q'}</button>
+        <button onclick="deleteAgentUser('${b.username}')" style="background:linear-gradient(135deg,#ee5878,#f5798f);color:#fff;border:none;border-radius:6px;padding:5px 12px;font-size:11px;cursor:pointer;font-weight:700">🗑️ Delete</button>
+      </div>
     </div>`).join('');
   // Also show built-in accounts as read-only entries
   const builtIn = [
-    { username: DEFAULT_ADMIN.username, label: 'Admin (Built-in)', role: '🔐 Admin', color:'#b8344c', bg:'#fdeef0', border:'#f5798f' },
-    { username: DEFAULT_VIEWER.username, label: 'Viewer (Built-in)', role: '👁️ Viewer', color:'#19638f', bg:'#f0f7ff', border:'#8fc8ea' }
+    { username: DEFAULT_ADMIN.username, label: 'Admin', role: '🔐 Admin', color:'#b8344c', bg:'#fdeef0', border:'#f5798f' },
+    { username: DEFAULT_VIEWER.username, label: 'Viewer', role: '👁️ Viewer', color:'#19638f', bg:'#f0f7ff', border:'#8fc8ea' }
   ];
   const builtInHTML = builtIn.map(b=>`
     <div style="background:#fafafa;border:1px dashed #dde8f0;border-radius:10px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px">
       <div style="display:flex;align-items:center;gap:10px">
         <div style="width:32px;height:32px;border-radius:50%;background:${b.bg};border:1.5px solid ${b.border};display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">${b.role.split(' ')[0]}</div>
         <div>
-          <div style="font-weight:800;color:#0f2236;font-size:13px">${b.label} <span style="background:${b.bg};color:${b.color};border-radius:10px;padding:1px 8px;font-size:10px;font-weight:800;margin-left:4px">Built-in</span></div>
+          <div style="font-weight:800;color:#0f2236;font-size:13px">${b.label}</div>
           <div style="color:#8a9099;font-size:11px;margin-top:1px">👤 ${b.username}</div>
         </div>
       </div>
       <button onclick="resetBuiltInPin('${b.username}')" style="background:linear-gradient(135deg,#1a3a5c,#19638f);color:#fff;border:none;border-radius:6px;padding:5px 12px;font-size:11px;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:4px">🔑 Reset PIN</button>
-      <button onclick="setSecurityQuestion('${b.username}')" style="background:${_loHasSecurityQA(b.username)?'linear-gradient(135deg,#157a45,#1fae66)':'linear-gradient(135deg,#8a6d1a,#c99a2e)'};color:#fff;border:none;border-radius:6px;padding:5px 12px;font-size:11px;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:4px">${_loHasSecurityQA(b.username)?'🛡️ Recovery Q Set':'🛡️ Set Recovery Q'}</button>
+      <button onclick="setSecurityQuestion('${b.username}')" style="background:${_loHasSecurityQA(b.username)?'linear-gradient(135deg,#1a3a5c,#19638f)':'linear-gradient(135deg,#8a6d1a,#c99a2e)'};color:#fff;border:none;border-radius:6px;padding:5px 12px;font-size:11px;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:4px">${_loHasSecurityQA(b.username)?'🛡️ Recovery Q Set':'🛡️ Set Recovery Q'}</button>
     </div>
   `).join('');
 
@@ -8943,13 +9160,13 @@ function renderUserList(){
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
           <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#1a3a5c,#19638f);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;flex-shrink:0">${AGENT_USERS[u].agentName.charAt(0).toUpperCase()}</div>
           <div>
-            <div style="font-weight:800;color:#0f2236;font-size:13px">${AGENT_USERS[u].agentName}${AGENT_USERS[u].fullAccess?'<span style="background:#e8f5e9;color:#157a45;border-radius:10px;padding:1px 8px;font-size:10px;font-weight:800;margin-left:6px">Full Access</span>':''}</div>
+            <div style="font-weight:800;color:#0f2236;font-size:13px">${AGENT_USERS[u].agentName}${AGENT_USERS[u].fullAccess?'<span style="background:#eaf2f8;color:#1a3a5c;border-radius:10px;padding:1px 8px;font-size:10px;font-weight:800;margin-left:6px">Full Access</span>':''}</div>
             <div style="color:#8a9099;font-size:11px;margin-top:2px">👤 ${u} &nbsp;·&nbsp; 🔢 PIN: ${'●'.repeat(4)}</div>
           </div>
         </div>
         <div style="display:flex;gap:6px;flex-shrink:0">
           <button onclick="resetAgentPin('${u}')" style="background:linear-gradient(135deg,#1a3a5c,#19638f);color:#fff;border:none;border-radius:6px;padding:5px 12px;font-size:11px;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:4px">🔑 Reset PIN</button>
-          <button onclick="setSecurityQuestion('${u}')" style="background:${_loHasSecurityQA(u)?'linear-gradient(135deg,#157a45,#1fae66)':'linear-gradient(135deg,#8a6d1a,#c99a2e)'};color:#fff;border:none;border-radius:6px;padding:5px 12px;font-size:11px;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:4px">${_loHasSecurityQA(u)?'🛡️ Recovery Q Set':'🛡️ Set Recovery Q'}</button>
+          <button onclick="setSecurityQuestion('${u}')" style="background:${_loHasSecurityQA(u)?'linear-gradient(135deg,#1a3a5c,#19638f)':'linear-gradient(135deg,#8a6d1a,#c99a2e)'};color:#fff;border:none;border-radius:6px;padding:5px 12px;font-size:11px;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:4px">${_loHasSecurityQA(u)?'🛡️ Recovery Q Set':'🛡️ Set Recovery Q'}</button>
           <button onclick="deleteAgentUser('${u}')" style="background:linear-gradient(135deg,#ee5878,#f5798f);color:#fff;border:none;border-radius:6px;padding:5px 12px;font-size:11px;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:4px">🗑️ Delete</button>
         </div>
       </div>
@@ -8985,6 +9202,7 @@ function resetBuiltInPin(username){
     const overrides = JSON.parse(localStorage.getItem('kh_pin_overrides')||'{}');
     overrides[username] = clean;
     localStorage.setItem('kh_pin_overrides', JSON.stringify(overrides));
+    persistState();
   }catch(e){}
   const msgEl = document.getElementById('um-msg');
   if(msgEl){ msgEl.textContent = `✅ PIN updated for "${username}".`; msgEl.style.color = '#1fae66'; }
@@ -9041,7 +9259,7 @@ function loForgotContinue(){
     username === DEFAULT_ADMIN.username ||
     username === DEFAULT_VIEWER.username ||
     !!AGENT_USERS[username] ||
-    BUILT_IN_AGENTS.some(a=>a.username===username);
+    (BUILT_IN_AGENTS.some(a=>a.username===username) && !DELETED_BUILT_IN_USERS.has(username));
   if(!knownUser){
     msgEl.textContent = '⚠️ No account found with that username.';
     return;
@@ -9243,7 +9461,7 @@ function loHandleLogin(){
     // First check localStorage-saved agent users, then fall back to BUILT_IN_AGENTS
     let agentRecord = AGENT_USERS[username];
     if(!agentRecord){
-      const builtIn = BUILT_IN_AGENTS.find(a=>a.username===username);
+      const builtIn = DELETED_BUILT_IN_USERS.has(username) ? null : BUILT_IN_AGENTS.find(a=>a.username===username);
       if(builtIn) agentRecord = { agentName: builtIn.agentName, pin: builtIn.pin, fullAccess: builtIn.fullAccess||false, role:'agent', _builtIn:true };
     }
     if(!agentRecord){
@@ -9349,7 +9567,7 @@ function applyRoleUI(){
   // If agent (not viewer, not admin): lock agent filter to their name
   if(!IS_ADMIN && !IS_VIEWER && CURRENT_AGENT){
     lockAgentFilters(CURRENT_AGENT);
-    document.querySelectorAll('.agent-filter-wrap').forEach(el=>el.style.display='none');
+    document.querySelectorAll('.agent-filter-wrap').forEach(el=>el.style.display='');
     const qab=document.getElementById('agent-quick-action-bar');
     if(qab){
       qab.style.display='flex';
@@ -9377,28 +9595,11 @@ function applyRoleUI(){
 }
 
 function lockAgentFilters(agentName){
-  if(IS_VIEWER) return; // Viewer sees all data — never lock filters
-  if(!agentName) return;
-  // Add body class so CSS can hide agent filter UI for locked agents
-  document.body.classList.add('agent-locked');
-  // Check if agent has full access
-  const username=Object.keys(AGENT_USERS).find(u=>AGENT_USERS[u].agentName===agentName);
-  if(username&&AGENT_USERS[username]&&AGENT_USERS[username].fullAccess) return; // Skip filter lock for full-access agents
-  // Force-set all agent filter multi-selects to this agent only
-  ['f-agent','qf-agent'].forEach(id=>{
-    if(!MSEL[id]) MSEL[id] = new Set();
-    MSEL[id].clear();
-    MSEL[id].add(agentName);
-    const btn = document.querySelector(`#${id} .msel-label`);
-    if(btn) btn.textContent = agentName;
-  });
-  // Single-select agent filters
-  ['cab-f-agent','q-f-agent'].forEach(id=>{
-    const el = document.getElementById(id);
-    if(el) el.value = agentName;
-  });
+  // Agent filters are no longer forcibly locked to the logged-in user's name.
+  // Role-based permissions remain enforced elsewhere in the dashboard.
+  document.body.classList.remove('agent-locked');
+  return;
 }
-
 function logoutToLogin(){
   IS_ADMIN = false;
   IS_VIEWER = false;
