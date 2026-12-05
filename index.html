@@ -2575,7 +2575,7 @@ function rebuildData(){
     'Sub Source': r['Sub Source']||'-',
     'Dispute Resolved': r['Dispute Resolved'] || (r['Remarks']&&r['Remarks'].toLowerCase().includes('dispute resolved') ? 'Yes' : 'No'),
     'CIF No': r['CIF No'] || '-',
-    'Opportunity Name': r['Opportunity Name'] || r['opportunityname'] || r['opportunity_name'] || r['oppname'] || '-',
+    'Opportunity Name': (RECORD_OVERRIDES[buildRawKey(r)]||{})['Opportunity Name'] || r['Opportunity Name'] || r['opportunityname'] || r['opportunity_name'] || r['oppname'] || '-',
     'Team Lead': r['Team Lead'] || getTeamLead(r['Presales Owner'])
   })).filter(r => !DELETED_RAW_IDS.has(buildRawKey(r)));
   data = [...base, ...EXTRA_RECORDS];
@@ -2588,7 +2588,7 @@ let data = RAW.map(r=>({
   'Sub Source': r['Sub Source']||'-',
   'Dispute Resolved': r['Dispute Resolved'] || (r['Remarks']&&r['Remarks'].toLowerCase().includes('dispute resolved') ? 'Yes' : 'No'),
   'CIF No': r['CIF No'] || '-',
-  'Opportunity Name': r['Opportunity Name'] || r['opportunityname'] || r['opportunity_name'] || r['oppname'] || '-',
+  'Opportunity Name': (RECORD_OVERRIDES[buildRawKey(r)]||{})['Opportunity Name'] || r['Opportunity Name'] || r['opportunityname'] || r['opportunity_name'] || r['oppname'] || '-',
   'Team Lead': r['Team Lead'] || getTeamLead(r['Presales Owner'])
 }));
 let charts = {};
