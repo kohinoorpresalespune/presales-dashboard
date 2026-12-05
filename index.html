@@ -2498,10 +2498,23 @@ let DELETED_RAW_IDS = new Set();
 let EXTRA_RECORDS = [];
 // Persisted field overrides for original RAW rows (e.g. imported Opportunity Names).
 let RECORD_OVERRIDES = {};
+// Durable-in-memory import lookup by stable identifiers; reapplied whenever records rebuild.
+let OPPORTUNITY_NAME_BY_ID = {};
+function opportunityLookupKeys(rec){
+  const norm=v=>String(v??'').trim().toLowerCase().replace(/\s+/g,'');
+  const out=[];
+  for(const f of ['Lead ID','leadid','New Lead ID','newleadid','CIF No','cifno']){ const v=norm(rec?.[f]); if(v && v!=='-' && v!=='null' && v!=='undefined') out.push(f.toLowerCase().replace(/\s+/g,'')+':'+v); }
+  return out;
+}
+function lookupImportedOpportunityName(rec){
+  for(const k of opportunityLookupKeys(rec)) if(OPPORTUNITY_NAME_BY_ID[k]) return OPPORTUNITY_NAME_BY_ID[k];
+  return '';
+}
 function canonicalizeOpportunityName(rec){
   if(!rec || typeof rec !== 'object') return rec;
-  const candidate = rec['Opportunity Name'] ?? rec['Opportunity name'] ?? rec['opportunityname'] ?? rec['opportunity_name'] ?? rec['oppname'] ?? rec['opp_name'];
-  if(candidate !== undefined && candidate !== null && String(candidate).trim() && String(candidate).trim() !== '-') rec['Opportunity Name'] = String(candidate).trim();
+  const candidates = [rec['Opportunity Name'],rec['Opportunity name'],rec['opportunityname'],rec['opportunity_name'],rec['oppname'],rec['opp_name']];
+  const candidate = candidates.find(v=>v!==undefined && v!==null && String(v).trim() && String(v).trim()!=='-' && String(v).trim().toLowerCase()!=='null');
+  if(candidate !== undefined) rec['Opportunity Name'] = String(candidate).trim();
   else if(!rec['Opportunity Name']) rec['Opportunity Name'] = '-';
   return rec;
 }
@@ -2548,6 +2561,7 @@ function mergeImportedOpportunityName(rec){
   // Store in both the original row and override snapshot. This makes the name
   // visible immediately after rebuildData(), even if one path reads RAW directly.
   existing['Opportunity Name']=opp;
+  for(const idKey of opportunityLookupKeys(rec).concat(opportunityLookupKeys(existing))) OPPORTUNITY_NAME_BY_ID[idKey]=opp;
   RECORD_OVERRIDES[key] = {...(RECORD_OVERRIDES[key]||{}), 'Opportunity Name':opp};
   const current=data.find(row=>buildRawKey(row)===key);
   if(current) current['Opportunity Name']=opp;
@@ -2575,7 +2589,7 @@ function rebuildData(){
     'Sub Source': r['Sub Source']||'-',
     'Dispute Resolved': r['Dispute Resolved'] || (r['Remarks']&&r['Remarks'].toLowerCase().includes('dispute resolved') ? 'Yes' : 'No'),
     'CIF No': r['CIF No'] || '-',
-    'Opportunity Name': (RECORD_OVERRIDES[buildRawKey(r)]||{})['Opportunity Name'] || r['Opportunity Name'] || r['opportunityname'] || r['opportunity_name'] || r['oppname'] || '-',
+    'Opportunity Name': (RECORD_OVERRIDES[buildRawKey(r)]||{})['Opportunity Name'] || r['Opportunity Name'] || r['opportunityname'] || r['opportunity_name'] || r['oppname'] || lookupImportedOpportunityName(r) || '-',
     'Team Lead': r['Team Lead'] || getTeamLead(r['Presales Owner'])
   })).filter(r => !DELETED_RAW_IDS.has(buildRawKey(r)));
   data = [...base, ...EXTRA_RECORDS];
@@ -2588,7 +2602,7 @@ let data = RAW.map(r=>({
   'Sub Source': r['Sub Source']||'-',
   'Dispute Resolved': r['Dispute Resolved'] || (r['Remarks']&&r['Remarks'].toLowerCase().includes('dispute resolved') ? 'Yes' : 'No'),
   'CIF No': r['CIF No'] || '-',
-  'Opportunity Name': (RECORD_OVERRIDES[buildRawKey(r)]||{})['Opportunity Name'] || r['Opportunity Name'] || r['opportunityname'] || r['opportunity_name'] || r['oppname'] || '-',
+  'Opportunity Name': (RECORD_OVERRIDES[buildRawKey(r)]||{})['Opportunity Name'] || r['Opportunity Name'] || r['opportunityname'] || r['opportunity_name'] || r['oppname'] || lookupImportedOpportunityName(r) || '-',
   'Team Lead': r['Team Lead'] || getTeamLead(r['Presales Owner'])
 }));
 let charts = {};
@@ -2787,6 +2801,7 @@ function buildStateSnapshot(){
     DELETE_PASSWORD: DELETE_PASSWORD,
     DELETED_RAW_IDS: Array.from(DELETED_RAW_IDS),
     RECORD_OVERRIDES: RECORD_OVERRIDES,
+    OPPORTUNITY_NAME_BY_ID: OPPORTUNITY_NAME_BY_ID,
     EXTRA_RECORDS: EXTRA_RECORDS,
     savedAt: new Date().toISOString()
   };
@@ -2795,6 +2810,7 @@ function applyStateSnapshot(snap){
   if(!snap) return false;
   DELETED_RAW_IDS = Array.isArray(snap.DELETED_RAW_IDS) ? new Set(snap.DELETED_RAW_IDS) : new Set();
   RECORD_OVERRIDES = snap.RECORD_OVERRIDES && typeof snap.RECORD_OVERRIDES === 'object' ? snap.RECORD_OVERRIDES : {};
+  OPPORTUNITY_NAME_BY_ID = snap.OPPORTUNITY_NAME_BY_ID && typeof snap.OPPORTUNITY_NAME_BY_ID === 'object' ? snap.OPPORTUNITY_NAME_BY_ID : {};
   if(Array.isArray(snap.EXTRA_RECORDS)){
     EXTRA_RECORDS = snap.EXTRA_RECORDS;
     EXTRA_RECORDS.forEach(rec=>{ canonicalizeOpportunityName(rec);
